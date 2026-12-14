@@ -17,19 +17,7 @@ When you use TraceQuery on your computer, the page in your browser talks to a Py
 
 The sample sales file illustrates two paths. TraceQuery can count the orders itself. For the March sales question, Groq can suggest how to group the orders by region. SQLite calculates the result in both cases.
 
-```mermaid
-flowchart TD
-    accTitle: From the sales spreadsheet to a saved answer
-    accDescr: After import, the app can count orders locally or ask Groq to plan a regional sales query with permission. Both queries run locally and produce a saved report.
-    upload["Upload sales.csv"] --> review["Review the preview and cleaning options"]
-    review --> save["Save the dataset in SQLite"]
-    save --> ask{"What would you like to know?"}
-    ask -->|How many records?| count["TraceQuery builds a count query"]
-    ask -->|Which region led March sales?| groq["With your permission, Groq suggests a query"]
-    count --> run["Run the read-only query locally"]
-    groq --> run
-    run --> answer["Save the report and show the answer"]
-```
+![After import, TraceQuery builds a count query locally or asks Groq to plan a sales query with permission. SQLite runs the query and TraceQuery saves the answer.](docs/workflow.svg)
 
 ## Run TraceQuery on your computer
 

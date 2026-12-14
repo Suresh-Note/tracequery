@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="402" viewBox="0 0 680 402" role="img" aria-labelledby="title">
+  <title id="title">TraceQuery workflow from spreadsheet upload to saved answer</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#496574"/>
+    </marker>
+  </defs>
+  <rect width="680" height="402" rx="12" fill="#f6f9fa"/>
+  <g fill="none" stroke="#496574" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M340 68V96"/>
+    <path d="M340 148V165H180V187"/>
+    <path d="M340 165H500V187"/>
+    <path d="M180 248V268H340V285"/>
+    <path d="M500 248V268H340"/>
+    <path d="M340 333V350"/>
+  </g>
+  <g fill="#fff" stroke="#8aa2ae">
+    <rect x="110" y="16" width="460" height="52" rx="8"/>
+    <rect x="110" y="98" width="460" height="50" rx="8"/>
+    <rect x="32" y="189" width="296" height="59" rx="8"/>
+    <rect x="352" y="189" width="296" height="59" rx="8"/>
+    <rect x="110" y="287" width="460" height="46" rx="8"/>
+    <rect x="110" y="352" width="460" height="40" rx="8" fill="#dbf2e9"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#193748" font-size="18">
+    <text x="340" y="48">Upload sales.csv and review cleaning options</text>
+    <text x="340" y="130">Save the dataset and ask a question</text>
+    <text x="180" y="213" font-weight="bold">How many orders?</text>
+    <text x="180" y="235" font-size="15">TraceQuery builds a count query</text>
+    <text x="500" y="213" font-weight="bold">Who led March sales?</text>
+    <text x="500" y="235" font-size="15">Groq suggests SQL with your permission</text>
+    <text x="340" y="316">SQLite runs the read-only query locally</text>
+    <text x="340" y="379" font-weight="bold">View the answer and saved report</text>
+  </g>
+</svg>

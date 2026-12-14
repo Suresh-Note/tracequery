@@ -1,0 +1,118 @@
+[
+  {
+    "id": "order-count",
+    "question": "How many orders are there?",
+    "reference_sql": "SELECT COUNT(*) FROM sales",
+    "expected_rows": [
+      [
+        8
+      ]
+    ]
+  },
+  {
+    "id": "sales-total",
+    "question": "What are total sales in INR?",
+    "reference_sql": "SELECT SUM(sales_inr) FROM sales",
+    "expected_rows": [
+      [
+        520
+      ]
+    ]
+  },
+  {
+    "id": "date-range",
+    "question": "What are the earliest and latest order dates?",
+    "reference_sql": "SELECT MIN(order_date), MAX(order_date) FROM sales",
+    "expected_rows": [
+      [
+        "2025-02-28",
+        "2025-04-05"
+      ]
+    ]
+  },
+  {
+    "id": "march-total",
+    "question": "How much did we sell in March 2025?",
+    "reference_sql": "SELECT SUM(sales_inr) FROM sales WHERE order_date >= '2025-03-01' AND order_date < '2025-04-01'",
+    "expected_rows": [
+      [
+        290
+      ]
+    ]
+  },
+  {
+    "id": "march-regions",
+    "question": "What were March 2025 sales by region, highest total first, breaking ties alphabetically?",
+    "reference_sql": "SELECT region, SUM(sales_inr) AS total FROM sales WHERE order_date >= '2025-03-01' AND order_date < '2025-04-01' GROUP BY region ORDER BY total DESC, region",
+    "expected_rows": [
+      [
+        "South",
+        100
+      ],
+      [
+        "North",
+        90
+      ],
+      [
+        "East",
+        50
+      ],
+      [
+        "West",
+        50
+      ]
+    ]
+  },
+  {
+    "id": "march-leader",
+    "question": "Which region led March 2025 sales, and by how much in total?",
+    "reference_sql": "SELECT region, SUM(sales_inr) AS total FROM sales WHERE order_date >= '2025-03-01' AND order_date < '2025-04-01' GROUP BY region ORDER BY total DESC, region LIMIT 1",
+    "expected_rows": [
+      [
+        "South",
+        100
+      ]
+    ]
+  },
+  {
+    "id": "march-average",
+    "question": "What was the average order value in March 2025?",
+    "reference_sql": "SELECT AVG(sales_inr) FROM sales WHERE order_date >= '2025-03-01' AND order_date < '2025-04-01'",
+    "expected_rows": [
+      [
+        58
+      ]
+    ]
+  },
+  {
+    "id": "lamp-sales",
+    "question": "How much revenue came from lamps across all dates?",
+    "reference_sql": "SELECT SUM(sales_inr) FROM sales WHERE product = 'Lamp'",
+    "expected_rows": [
+      [
+        170
+      ]
+    ]
+  },
+  {
+    "id": "largest-order",
+    "question": "Which single order had the highest value? Return its ID and amount.",
+    "reference_sql": "SELECT order_id, sales_inr FROM sales ORDER BY sales_inr DESC, order_id LIMIT 1",
+    "expected_rows": [
+      [
+        "001",
+        120
+      ]
+    ]
+  },
+  {
+    "id": "may-orders",
+    "question": "How many orders were placed in May 2025?",
+    "reference_sql": "SELECT COUNT(*) FROM sales WHERE order_date >= '2025-05-01' AND order_date < '2025-06-01'",
+    "expected_rows": [
+      [
+        0
+      ]
+    ]
+  }
+]
